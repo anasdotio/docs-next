@@ -1,6 +1,6 @@
 # Fieldnotes
 
-A small documentation app with MDX-authored guides, Fuse.js client-side search, and Lucide icons. The guides cover Prisma ORM 7 with Node.js and Next.js, plus local PostgreSQL using Docker or Docker Compose.
+A small documentation app with MDX-authored guides, Fuse.js client-side search, and Lucide icons. The guides cover Node.js with TypeScript, Prisma ORM 7 with Node.js and Next.js, plus local PostgreSQL using Docker or Docker Compose.
 
 ## Run locally
 
@@ -22,6 +22,7 @@ The docs route is statically generated from the guide list. Shared typography an
 ## Guides
 
 - [Getting started](http://localhost:3000/docs/getting-started)
+- [TypeScript with Node.js](http://localhost:3000/docs/nodejs/typescript)
 - [Prisma with Node.js](http://localhost:3000/docs/prisma/nodejs)
 - [Prisma with Next.js](http://localhost:3000/docs/prisma/nextjs)
 - [PostgreSQL with Docker](http://localhost:3000/docs/postgres/docker)

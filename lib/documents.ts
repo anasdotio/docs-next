@@ -30,6 +30,16 @@ export const documentation: Documentation[] = [
     tags: ["node", "nodejs", "orm", "client", "migration"],
   },
   {
+    slug: "nodejs/typescript",
+    href: "/docs/nodejs/typescript",
+    title: "TypeScript with Node.js",
+    description:
+      "Set up a typed Node.js project with native TypeScript support or compile to JavaScript.",
+    category: "Node.js",
+    duration: "6 min read",
+    tags: ["typescript", "tsc", "node", "nodejs", "setup", "type stripping"],
+  },
+  {
     slug: "prisma/nextjs",
     href: "/docs/prisma/nextjs",
     title: "Prisma with Next.js",

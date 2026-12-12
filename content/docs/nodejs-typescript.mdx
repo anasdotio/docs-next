@@ -1,0 +1,104 @@
+## Requirements
+
+- Node.js 22.18 or newer for Node's built-in TypeScript type stripping.
+- npm (the commands below use npm; pnpm or yarn work too).
+
+Node can run TypeScript files directly by removing type annotations. Install TypeScript as a development dependency as well, so you can type-check your code before running it.
+
+## 1. Create a project
+
+```bash
+mkdir node-typescript
+cd node-typescript
+npm init -y
+npm pkg set type=module
+npm install --save-dev typescript @types/node
+npx tsc --init
+```
+
+Create a `src` directory and add `src/index.ts`:
+
+```ts
+const message: string = "Hello from TypeScript on Node.js";
+console.log(message);
+```
+
+## 2. Configure TypeScript
+
+Replace the generated `tsconfig.json` with:
+
+```json
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "types": ["node"],
+    "strict": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "rewriteRelativeImportExtensions": true,
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts"]
+}
+```
+
+`types: ["node"]` provides Node.js APIs such as `process` and `node:fs`. `erasableSyntaxOnly` catches TypeScript syntax that Node cannot strip at runtime, while `rewriteRelativeImportExtensions` supports explicit `.ts` imports and rewrites them when you compile.
+
+## 3. Add scripts and run it
+
+Add scripts to `package.json`:
+
+```json
+{
+  "scripts": {
+    "start": "node src/index.ts",
+    "typecheck": "tsc --noEmit"
+  }
+}
+```
+
+Check types, then run the file:
+
+```bash
+npm run typecheck
+npm start
+```
+
+Node's built-in type stripping does not type-check the program; keep the `typecheck` step in your workflow. It also does not read `tsconfig.json` at runtime, so use normal JavaScript-compatible TypeScript syntax and explicit relative file extensions:
+
+```ts
+import { formatName } from "./format-name.ts";
+```
+
+Use `import type` for imports that only exist for type checking. Avoid TypeScript constructs that require JavaScript generation, such as `enum` and parameter properties.
+
+## Compile TypeScript to JavaScript instead
+
+If you need to run on an older Node version or prefer a build output, set `"noEmit": false` in `tsconfig.json` and use:
+
+```json
+{
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  }
+}
+```
+
+Compile and run the generated JavaScript:
+
+```bash
+npm run build
+npm start
+```
+
+## Next steps
+
+- Add a `.gitignore` entry for `node_modules/` and `dist/`.
+- Use `node:` imports for built-in modules, such as `import { readFile } from "node:fs/promises"`.
+- For an application that also needs a database, continue with [Prisma and Node.js](/docs/prisma/nodejs).

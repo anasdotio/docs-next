@@ -56,7 +56,7 @@ export default function DocsShell({
     return () => window.removeEventListener("keydown", handleShortcut);
   }, []);
 
-  const groups = ["Start here", "Prisma", "PostgreSQL"];
+  const groups = ["Start here", "Node.js", "Prisma", "PostgreSQL"];
 
   return (
     <div className="docs-app">
