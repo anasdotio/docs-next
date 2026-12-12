@@ -1,0 +1,108 @@
+## Before you start
+
+Have a Node.js project and a reachable PostgreSQL database. If you need a local database first, use [Docker](/docs/postgres/docker) or [Docker Compose](/docs/postgres/docker-compose).
+
+The steps below use Prisma ORM 7 and its PostgreSQL driver adapter.
+
+## 1. Install Prisma
+
+```bash
+pnpm add @prisma/client @prisma/adapter-pg pg dotenv
+pnpm add -D prisma @types/pg
+pnpm prisma init --datasource-provider postgresql --output ../generated/prisma
+```
+
+With npm, replace `pnpm add` with `npm install`, `pnpm add -D` with `npm install -D`, and `pnpm prisma` with `npx prisma`.
+
+The init command creates `prisma/schema.prisma`, `.env`, and a Prisma config file. Prisma 7.10 and later may name the config `prisma7.config.ts` so it does not conflict with Prisma 8; the Prisma 7 CLI can discover either filename.
+
+## 2. Configure the database URL
+
+Set the connection string in `.env`. For a local database from the Compose guide, the URL is:
+
+```dotenv
+DATABASE_URL="postgresql://app:localdev@localhost:5432/appdb?schema=public"
+```
+
+Do not commit `.env`; keep the generated `.gitignore` entry in place. In production, set `DATABASE_URL` in your host's environment or secret manager instead.
+
+Prisma 7 reads the connection URL from the root config file. It should include:
+
+```ts
+import "dotenv/config";
+import { defineConfig } from "prisma/config";
+
+export default defineConfig({
+  schema: "prisma/schema.prisma",
+  migrations: { path: "prisma/migrations" },
+  datasource: { url: process.env.DATABASE_URL },
+});
+```
+
+## 3. Define a model
+
+The generated `prisma/schema.prisma` should use Prisma's ESM-first client generator and a generated output directory:
+
+```prisma
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id    Int     @id @default(autoincrement())
+  email String  @unique
+  name  String?
+}
+```
+
+## 4. Create the table and generate the client
+
+```bash
+pnpm prisma migrate dev --name init
+pnpm prisma generate
+```
+
+`migrate dev` creates and applies a migration for development. Commit the generated migration files so teammates and production can apply the same schema changes.
+
+## 5. Create a reusable client
+
+Create `lib/prisma.ts`:
+
+```ts
+import "dotenv/config";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "../generated/prisma/client";
+
+const connectionString = process.env.DATABASE_URL;
+
+if (!connectionString) {
+  throw new Error("DATABASE_URL is not set");
+}
+
+const adapter = new PrismaPg({ connectionString });
+export const prisma = new PrismaClient({ adapter });
+```
+
+## 6. Query from your app
+
+Use the shared `prisma` instance from a server-side module:
+
+```ts
+import { prisma } from "./lib/prisma";
+
+const users = await prisma.user.findMany();
+console.log(users);
+```
+
+Import Prisma only in server-side code. Do not send database credentials or Prisma Client to browser components.
+
+## Next steps
+
+- Add a model and create a migration with `pnpm prisma migrate dev --name add_post`.
+- Explore your local data with `pnpm prisma studio`.
+- See the [Next.js setup](/docs/prisma/nextjs) for a development-safe singleton and server component usage.

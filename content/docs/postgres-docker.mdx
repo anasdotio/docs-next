@@ -1,0 +1,52 @@
+## Requirements
+
+Install Docker Desktop (Windows or macOS) or Docker Engine (Linux), then confirm the daemon is running:
+
+```bash
+docker --version
+docker info
+```
+
+## Start PostgreSQL
+
+Run a local PostgreSQL 17 container with a named volume so its data survives container restarts:
+
+```bash
+docker run --name docs-postgres \
+  -e POSTGRES_USER=app \
+  -e POSTGRES_PASSWORD=localdev \
+  -e POSTGRES_DB=appdb \
+  -p 5432:5432 \
+  -v docs-postgres-data:/var/lib/postgresql/data \
+  -d postgres:17
+```
+
+On PowerShell, enter the command on one line or use PowerShell's backtick for line continuation.
+
+Wait until PostgreSQL accepts connections:
+
+```bash
+docker exec docs-postgres pg_isready -U app -d appdb
+```
+
+The local connection URL is:
+
+```text
+postgresql://app:localdev@localhost:5432/appdb?schema=public
+```
+
+Place this in your local `.env` as `DATABASE_URL` for Prisma. These example credentials are for local development only.
+
+## Manage the container
+
+```bash
+docker stop docs-postgres
+docker start docs-postgres
+docker logs docs-postgres
+```
+
+The named volume keeps database files when you stop or remove the container. To use a disposable database instead, omit the `-v` option.
+
+## When to use Compose
+
+For a project you will restart often, [Docker Compose](/docs/postgres/docker-compose) stores these settings in a file and makes startup a single command.

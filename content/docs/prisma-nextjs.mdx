@@ -1,0 +1,129 @@
+## Before you start
+
+This guide uses the Next.js App Router, TypeScript, PostgreSQL, and Prisma ORM 7. Start with an existing Next.js project or create one with `pnpm create next-app`.
+
+If PostgreSQL is not running yet, follow [the Docker Compose guide](/docs/postgres/docker-compose) first.
+
+## 1. Install and initialize
+
+```bash
+pnpm add @prisma/client @prisma/adapter-pg pg dotenv
+pnpm add -D prisma @types/pg
+pnpm prisma init --datasource-provider postgresql --output ../generated/prisma
+```
+
+Use the equivalent `npm install`, `npm install -D`, and `npx prisma` commands if you use npm.
+
+## 2. Connect PostgreSQL
+
+Add the database URL to the project root `.env`:
+
+```dotenv
+DATABASE_URL="postgresql://app:localdev@localhost:5432/appdb?schema=public"
+```
+
+Prisma 7 reads this value through `prisma.config.ts` (or `prisma7.config.ts` for newer Prisma 7 releases):
+
+```ts
+import "dotenv/config";
+import { defineConfig } from "prisma/config";
+
+export default defineConfig({
+  schema: "prisma/schema.prisma",
+  migrations: { path: "prisma/migrations" },
+  datasource: { url: process.env.DATABASE_URL },
+});
+```
+
+Keep `.env` out of source control. Configure the same variable through your hosting provider for deployed environments.
+
+## 3. Add a model and migrate
+
+In `prisma/schema.prisma`, keep the generated `prisma-client` generator and PostgreSQL datasource, then add a model:
+
+```prisma
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  title     String
+  published Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+```
+
+Apply the schema and generate the typed client:
+
+```bash
+pnpm prisma migrate dev --name init
+pnpm prisma generate
+```
+
+## 4. Reuse the client during development
+
+Create `lib/prisma.ts`:
+
+```ts
+import "dotenv/config";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "../generated/prisma/client";
+
+const connectionString = process.env.DATABASE_URL;
+
+if (!connectionString) {
+  throw new Error("DATABASE_URL is not set");
+}
+
+const adapter = new PrismaPg({ connectionString });
+const globalForPrisma = globalThis as unknown as {
+  prisma?: PrismaClient;
+};
+
+export const prisma =
+  globalForPrisma.prisma ?? new PrismaClient({ adapter });
+
+if (process.env.NODE_ENV !== "production") {
+  globalForPrisma.prisma = prisma;
+}
+```
+
+The development server can reload modules frequently. Caching the client on `globalThis` prevents each reload from opening another connection pool. In production, the module-level client is reused by the server runtime.
+
+## 5. Query from a Server Component
+
+```tsx
+import { prisma } from "@/lib/prisma";
+
+export default async function PostsPage() {
+  const posts = await prisma.post.findMany({
+    orderBy: { createdAt: "desc" },
+  });
+
+  return (
+    <main>
+      <h1>Posts</h1>
+      <ul>
+        {posts.map((post) => (
+          <li key={post.id}>{post.title}</li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+```
+
+Database access belongs in Server Components, route handlers, or server actions—not browser components. If a route reads live data, choose caching and revalidation behavior intentionally for your app.
+
+## Before deploying
+
+- Set `DATABASE_URL` in your hosting environment; never expose it with a `NEXT_PUBLIC_` prefix.
+- Run committed migrations with `pnpm prisma migrate deploy` during deployment.
+- Ensure your production build runs `pnpm prisma generate` after schema changes.
+- Use a managed database and TLS for production instead of the local development credentials.

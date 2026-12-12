@@ -1,69 +1,93 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Boxes,
+  Braces,
+  Database,
+  Layers3,
+  Server,
+  Sparkles,
+} from "lucide-react";
+import DocsShell from "@/components/docs-shell";
+import { documentation } from "@/lib/documents";
+
+const icons = [Braces, Layers3, Database, Server, Boxes];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <DocsShell currentPath="/">
+      <div className="home-content">
+        <div className="eyebrow">
+          <Sparkles size={14} aria-hidden="true" />
+          A practical field guide
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <h1 className="home-title">
+          Build with data.
+          <br />
+          <span>Skip the guesswork.</span>
+        </h1>
+        <p className="home-intro">
+          Straightforward, copy-ready guides to connect Prisma and PostgreSQL
+          to your Node.js and Next.js projects.
+        </p>
+        <div className="home-actions">
+          <Link className="button button-primary" href="/docs/getting-started">
+            Start with the basics <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <span className="updated-note">Made for your next project</span>
         </div>
-      </main>
-    </div>
+
+        <div className="quickstart-card">
+          <div className="quickstart-icon">
+            <Database size={18} aria-hidden="true" />
+          </div>
+          <div className="quickstart-copy">
+            <span className="card-kicker">QUICK START</span>
+            <strong>Have a database running in minutes</strong>
+            <span>Start PostgreSQL locally, then wire in Prisma.</span>
+          </div>
+          <Link
+            href="/docs/postgres/docker-compose"
+            className="text-link"
+            aria-label="Open Docker Compose quick start"
+          >
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="section-heading">
+          <div>
+            <span className="card-kicker">THE GUIDES</span>
+            <h2>Choose your starting point</h2>
+          </div>
+          <span className="guide-count">{documentation.length} guides</span>
+        </div>
+        <div className="guide-grid">
+          {documentation.map((guide, index) => {
+            const Icon = icons[index % icons.length];
+            return (
+              <Link className="guide-card" href={guide.href} key={guide.slug}>
+                <span className="guide-icon">
+                  <Icon size={18} aria-hidden="true" />
+                </span>
+                <span className="guide-category">{guide.category}</span>
+                <strong>{guide.title}</strong>
+                <span className="guide-description">{guide.description}</span>
+                <span className="guide-footer">
+                  {guide.duration}
+                  <ArrowRight size={15} aria-hidden="true" />
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+        <footer className="home-footer">
+          <span>Small steps. Solid foundations.</span>
+          <a href="https://www.prisma.io/docs" target="_blank" rel="noreferrer">
+            Prisma docs <ArrowRight size={13} aria-hidden="true" />
+          </a>
+        </footer>
+      </div>
+    </DocsShell>
   );
 }

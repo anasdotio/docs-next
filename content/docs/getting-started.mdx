@@ -1,0 +1,35 @@
+## What you'll build
+
+This guide set walks through a small, reliable local data stack: PostgreSQL stores your data, Prisma gives your TypeScript code a typed way to work with it, and your Node.js or Next.js app connects the pieces.
+
+You can follow the guides in order or jump straight to the part you need:
+
+1. Start a local database with [Docker](/docs/postgres/docker) or [Docker Compose](/docs/postgres/docker-compose).
+2. Add Prisma to a [Node.js project](/docs/prisma/nodejs) or a [Next.js app](/docs/prisma/nextjs).
+3. Define a model, create a migration, and query it from your application.
+
+## What you need
+
+- Node.js 20.19+, 22.12+, or 24.0+ (Node.js 22 or newer is recommended).
+- npm, pnpm, yarn, or another Node.js package manager.
+- Docker Desktop or Docker Engine if you want to run PostgreSQL in a container.
+- Basic familiarity with JavaScript or TypeScript.
+
+> **Version note:** These examples use Prisma ORM 7, the current stable major. Prisma ORM 8 is in release-candidate status, so check the official docs before adopting its newer APIs.
+
+## The pieces at a glance
+
+| Tool | What it does |
+| --- | --- |
+| PostgreSQL | Stores relational data in a local or hosted database. |
+| Prisma schema | Describes your models and how they relate. |
+| Prisma Migrate | Turns schema changes into versioned SQL migrations. |
+| Prisma Client | Provides typed queries for your app. |
+
+## Pick a path
+
+- **Just need a database?** Start with [PostgreSQL in Docker](/docs/postgres/docker) for a quick container, or use [Docker Compose](/docs/postgres/docker-compose) to keep a named volume and repeatable settings.
+- **Building a server-side Node app?** Follow [Prisma with Node.js](/docs/prisma/nodejs).
+- **Building a web app?** Follow [Prisma with Next.js](/docs/prisma/nextjs) for an App Router setup.
+
+For production, use a managed PostgreSQL provider, store credentials in your deployment platform's secret manager, and run migrations as part of your deployment process.

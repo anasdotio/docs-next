@@ -1,0 +1,72 @@
+## 1. Create a Compose file
+
+At your project root, create `compose.yaml`:
+
+```yaml
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: localdev
+      POSTGRES_DB: appdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d appdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+```
+
+These credentials are intentionally simple for local development. Use stronger credentials managed outside the Compose file for shared or production environments.
+
+## 2. Start the database
+
+```bash
+docker compose up -d
+docker compose ps
+docker compose logs -f db
+```
+
+The health check should report `healthy` once PostgreSQL is ready. Stop the services without deleting data using:
+
+```bash
+docker compose down
+```
+
+The named `postgres_data` volume remains after `down`, so your database is still there the next time you start the service.
+
+> **Reset warning:** `docker compose down -v` also removes the named volume and permanently deletes this local database's data.
+
+## 3. Connect Prisma
+
+For an app running on your computer, add this to its `.env`:
+
+```dotenv
+DATABASE_URL="postgresql://app:localdev@localhost:5432/appdb?schema=public"
+```
+
+Then initialize Prisma ORM 7 and apply your first migration:
+
+```bash
+pnpm add @prisma/client @prisma/adapter-pg pg dotenv
+pnpm add -D prisma @types/pg
+pnpm prisma init --datasource-provider postgresql --output ../generated/prisma
+pnpm prisma migrate dev --name init
+pnpm prisma generate
+```
+
+If your app also runs inside this Compose network, use `db` (the Compose service name) as the database host instead of `localhost`:
+
+```text
+postgresql://app:localdev@db:5432/appdb?schema=public
+```
+
+See [Prisma with Node.js](/docs/prisma/nodejs) or [Prisma with Next.js](/docs/prisma/nextjs) for the client and query setup.
