@@ -69,7 +69,6 @@ input {
 
 .brand,
 .topbar-right,
-.topbar-link,
 .search-wrap,
 .mobile-menu-button {
   display: flex;
@@ -108,7 +107,7 @@ input {
 }
 
 .topbar-right {
-  gap: 25px;
+  gap: 0;
 }
 
 .search-wrap {
@@ -228,17 +227,6 @@ input {
   padding: 13px;
   color: #73746e;
   font-size: 12px;
-}
-
-.topbar-link {
-  gap: 5px;
-  color: #66675f;
-  font-size: 12px;
-  transition: color 140ms ease;
-}
-
-.topbar-link:hover {
-  color: var(--accent-dark);
 }
 
 .docs-body {
@@ -660,12 +648,6 @@ input {
   height: 6px;
 }
 
-.meta-divider {
-  height: 12px;
-  border-left: 1px solid #deddd6;
-  margin: 0 2px;
-}
-
 .article-rule {
   border-top: 1px solid var(--line);
   margin: 25px 0 31px;
@@ -872,7 +854,6 @@ input {
     gap: 0;
   }
 
-  .topbar-link,
   .search-wrap kbd {
     display: none;
   }

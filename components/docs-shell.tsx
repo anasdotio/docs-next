@@ -56,7 +56,9 @@ export default function DocsShell({
     return () => window.removeEventListener("keydown", handleShortcut);
   }, []);
 
-  const groups = ["Start here", "Node.js", "Prisma", "PostgreSQL"];
+  const groups = Array.from(
+    new Set(documentation.map((document) => document.category)),
+  );
 
   return (
     <div className="docs-app">
@@ -130,14 +132,6 @@ export default function DocsShell({
               </div>
             )}
           </div>
-          <a
-            className="topbar-link"
-            href="https://www.prisma.io/docs"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Prisma docs <ArrowUpRight size={13} aria-hidden="true" />
-          </a>
         </div>
       </header>
 
@@ -153,7 +147,7 @@ export default function DocsShell({
         <aside className={`sidebar${mobileOpen ? " sidebar-open" : ""}`}>
           <div className="sidebar-intro">
             <span className="sidebar-label">DOCUMENTATION</span>
-            <p>Data tools, made approachable.</p>
+            <p>Practical guides for your stack.</p>
           </div>
           <nav aria-label="Documentation navigation">
             {groups.map((group) => {
@@ -190,7 +184,7 @@ export default function DocsShell({
           <div className="sidebar-bottom">
             <div className="sidebar-status">
               <span className="status-dot" />
-              <span>Prisma ORM 7 guides</span>
+              <span>{documentation.length} guides available</span>
             </div>
             <span className="sidebar-caption">Built for builders, by builders.</span>
           </div>

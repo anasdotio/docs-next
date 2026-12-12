@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import DocsShell from "@/components/docs-shell";
 import { documentPages } from "@/lib/doc-content";
@@ -47,8 +48,6 @@ export default async function DocsPage({ params }: DocsPageProps) {
         <div className="article-meta">
           <span className="reading-dot" />
           {document.duration}
-          <span className="meta-divider" />
-          Updated for Prisma ORM 7
         </div>
         <div className="article-rule" />
         <div className="mdx-content">
@@ -56,10 +55,10 @@ export default async function DocsPage({ params }: DocsPageProps) {
         </div>
         <div className="article-next">
           <span className="card-kicker">KEEP GOING</span>
-          <p>Ready to put your database to work?</p>
-          <a href="https://www.prisma.io/docs" target="_blank" rel="noreferrer">
-            Explore the Prisma reference <span aria-hidden="true">→</span>
-          </a>
+          <p>Looking for another topic?</p>
+          <Link href="/">
+            Browse all guides <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </article>
     </DocsShell>

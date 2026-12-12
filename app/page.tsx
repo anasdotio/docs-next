@@ -22,13 +22,13 @@ export default function Home() {
           A practical field guide
         </div>
         <h1 className="home-title">
-          Build with data.
+          Build with confidence.
           <br />
           <span>Skip the guesswork.</span>
         </h1>
         <p className="home-intro">
-          Straightforward, copy-ready guides to connect Prisma and PostgreSQL
-          to your Node.js and Next.js projects.
+          Clear, copy-ready guides for the tools you use—from Node.js and
+          TypeScript to databases and web frameworks.
         </p>
         <div className="home-actions">
           <Link className="button button-primary" href="/docs/getting-started">
@@ -39,17 +39,17 @@ export default function Home() {
 
         <div className="quickstart-card">
           <div className="quickstart-icon">
-            <Database size={18} aria-hidden="true" />
+            <Layers3 size={18} aria-hidden="true" />
           </div>
           <div className="quickstart-copy">
             <span className="card-kicker">QUICK START</span>
-            <strong>Have a database running in minutes</strong>
-            <span>Start PostgreSQL locally, then wire in Prisma.</span>
+            <strong>Find a guide for your next project</strong>
+            <span>Explore practical, step-by-step setup guides.</span>
           </div>
           <Link
-            href="/docs/postgres/docker-compose"
+            href="/docs/getting-started"
             className="text-link"
-            aria-label="Open Docker Compose quick start"
+            aria-label="Browse the getting started guide"
           >
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
@@ -82,10 +82,10 @@ export default function Home() {
           })}
         </div>
         <footer className="home-footer">
-          <span>Small steps. Solid foundations.</span>
-          <a href="https://www.prisma.io/docs" target="_blank" rel="noreferrer">
-            Prisma docs <ArrowRight size={13} aria-hidden="true" />
-          </a>
+          <span>Practical notes for your next build.</span>
+          <Link href="/docs/getting-started">
+            Browse the guide library <ArrowRight size={13} aria-hidden="true" />
+          </Link>
         </footer>
       </div>
     </DocsShell>

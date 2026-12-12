@@ -14,11 +14,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Fieldnotes — Prisma & PostgreSQL guides",
+    default: "Fieldnotes — Developer guides",
     template: "%s | Fieldnotes",
   },
   description:
-    "Practical guides for building Node.js and Next.js apps with Prisma and PostgreSQL.",
+    "Practical, searchable guides for modern development, from TypeScript and Node.js to databases and web frameworks.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

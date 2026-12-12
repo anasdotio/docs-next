@@ -1,6 +1,6 @@
 # Fieldnotes
 
-A small documentation app with MDX-authored guides, Fuse.js client-side search, and Lucide icons. The guides cover Node.js with TypeScript, Prisma ORM 7 with Node.js and Next.js, plus local PostgreSQL using Docker or Docker Compose.
+A general-purpose developer documentation app with MDX-authored guides, Fuse.js client-side search, and Lucide icons. Current example topics include Node.js and TypeScript, PostgreSQL, Prisma ORM integrations, and Docker.
 
 ## Run locally
 
